@@ -2,6 +2,7 @@ name: build-gfs
 on:
   schedule:
     - cron: "50 3,9,15,21 * * *"
+    - cron: "30 4,10,16,22 * * *"
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,6 +21,8 @@ jobs:
           python-version: "3.12"
       - run: pip install numpy pygrib requests
       - run: python build_gfs.py
+      - run: python build_icon.py
+        continue-on-error: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
